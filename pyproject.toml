@@ -1,0 +1,30 @@
+[project]
+name = "iiwa-teleop"
+version = "0.1.0"
+description = "Apple Vision Pro teleoperation of a KUKA iiwa 14 in MuJoCo"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "avp_stream>=2.51",
+    "numpy",
+    "scipy",
+    "mujoco==4.1.0",
+    "mink>=1.4.0",
+    "daqp",
+    # Show the scene in the Vision Pro (MuJoCo XML -> USDZ)
+    "mujoco-usd-converter",
+    # 2.0.0+ dropped ObjReader, which mujoco-usd-converter 0.11 still uses
+    "tinyobjloader==2.0.0rc13",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/iiwa_teleop"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

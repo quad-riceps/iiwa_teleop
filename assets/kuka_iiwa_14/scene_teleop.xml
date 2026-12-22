@@ -1,0 +1,23 @@
+<!-- Teleop scene. World frame = robot base frame. The base height above the floor depends on the
+     placement; if it is less than the pedestal's 0.9 m, the pedestal reaches into the floor.
+     This file is what the Vision Pro shows. The floor is added in iiwa_teleop/scene.py, so that it
+     doesn't cover the real floor in AR. -->
+<mujoco model="iiwa14 teleop">
+  <include file="iiwa14.xml"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <global azimuth="-140" elevation="-20"/>
+  </visual>
+  <statistic center="0.3 0 0.2" extent="1.2"/>
+
+  <worldbody>
+    <body name="pedestal" pos="0 0 -0.45">
+      <geom name="pedestal" type="cylinder" size="0.13 0.45" rgba="0.25 0.27 0.3 1"/>
+    </body>
+  </worldbody>
+
+  <keyframe>
+    <key name="teleop_home" qpos="0 0.9518 0 -1.5242 0 1.451 0" ctrl="0 0.9518 0 -1.5242 0 1.451 0"/>
+  </keyframe>
+</mujoco>
